@@ -261,6 +261,15 @@ html[data-mode="dark"] .console .mini{border-color:rgba(0,0,0,.3)}
 .faq-item summary{padding:17px 0;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
 .faq-item p{max-width:70ch;margin:0 0 18px;color:var(--dim);font-size:14px;line-height:1.65}
 
+.guide-link{display:inline-block;margin-top:10px;color:var(--accent);font-size:13px;text-decoration:none}
+.guide-link:hover,.guide-back:hover{text-decoration:underline}
+.guide-content{max-width:820px}
+.guide-content h2:not(:first-child){margin-top:36px}
+.guide-list,.guide-steps{padding-left:22px;color:var(--dim);font-size:15px;line-height:1.7}
+.guide-list li+li,.guide-steps li+li{margin-top:8px}
+.guide-content .fine{margin-top:28px}
+.guide-back{color:var(--accent);font-size:14px;text-decoration:none}
+
 .pie{display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:34px 24px 26px}
 .pie-marca{display:flex;align-items:center;gap:13px}
 .pie-marca .pixel-img{width:34px;height:34px}

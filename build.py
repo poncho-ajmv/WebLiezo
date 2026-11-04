@@ -11,7 +11,7 @@ import figuras
 import icons
 import marcas
 from contenido import (TEXTOS, TEMAS, COLORES_LAPIZ, INSTRUMENTOS, SISTEMAS, HECHOS, FOOT_LINKS,
-                       FAQS, REPO, RELEASES, BASE)
+                       FAQS, GUIDE_ROUTES, GUIDE_COPY, REPO, RELEASES, BASE)
 
 RAIZ = pathlib.Path(__file__).parent
 DIST = RAIZ / 'dist'
@@ -54,6 +54,7 @@ def sistemas(lang, t):
     """
     salida = []
     for marca, os_key, nombre, sub, k1, a1, k2, a2 in SISTEMAS[lang]:
+        guide = f'{BASE}/{GUIDE_ROUTES[lang][os_key]}'
         salida.append(f'''<article class="tj" data-os="{os_key}">
         <header>{marcas.marca(marca, 30)}<h3>{e(nombre)}</h3>
           <span class="tuyo" hidden>{e(t['yours'])}</span></header>
@@ -64,6 +65,7 @@ def sistemas(lang, t):
         <a class="opt" data-a="{k2}" href="{RELEASES}">
           <span class="tipo">{e(t['portable'])}</span>
           <span class="arch">{e(a2)}<em class="sz"></em></span></a>
+        <a class="guide-link" href="{guide}">{e(t['guide_link'])}</a>
       </article>''')
     return '\n      '.join(salida)
 
@@ -84,6 +86,85 @@ def faqs(lang):
         f'<details class="faq-item"><summary>{e(question)}</summary><p>{e(answer)}</p></details>'
         for question, answer in FAQS[lang])
     return f'<div class="faq-list">\n      {preguntas}\n    </div>'
+
+
+def guide_list(items, tag, class_name):
+    rows = '\n      '.join(f'<li>{e(item)}</li>' for item in items)
+    return f'<{tag} class="{class_name}">\n      {rows}\n    </{tag}>'
+
+
+def guide_page(lang, system):
+    text = TEXTOS[lang]
+    guide = GUIDE_COPY[lang][system]
+    route = GUIDE_ROUTES[lang][system]
+    alternate_lang = 'es' if lang == 'en' else 'en'
+    alternate_route = GUIDE_ROUTES[alternate_lang][system]
+    relative_root = '../' * len(route.strip('/').split('/'))
+    home = relative_root + ('es/' if lang == 'es' else '')
+    url = f'{BASE}/{route}'
+    requirements = guide_list(guide['requirements'], 'ul', 'guide-list')
+    steps = guide_list(guide['steps'], 'ol', 'guide-steps')
+    description = e(guide['description'])
+    title = e(guide['title'])
+    release_url = RELEASES + '/latest'
+
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="en" href="{BASE}/{GUIDE_ROUTES['en'][system]}">
+<link rel="alternate" hreflang="es" href="{BASE}/{GUIDE_ROUTES['es'][system]}">
+<link rel="alternate" hreflang="x-default" href="{BASE}/{GUIDE_ROUTES['en'][system]}">
+<link rel="icon" href="{relative_root}img/icon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/img/lienzo-social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{e(text['og_alt'])}">
+<meta property="og:locale" content="{'en_US' if lang == 'en' else 'es_ES'}">
+<meta property="og:locale:alternate" content="{'es_ES' if lang == 'en' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{BASE}/img/lienzo-social.png">
+<link rel="stylesheet" href="{relative_root}styles.css">
+<script>(function(){{try{{document.documentElement.dataset.mode=localStorage.getItem('lienzo.mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{}}}})()</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="{home}"><img class="pixel-img" src="{relative_root}img/mark.png" width="24" height="24" alt=""><span>Lienzo</span></a>
+    <nav class="links"><a class="q" href="{home}#download">{e(text['nav'][0][1])}</a></nav>
+    <div class="right"><div class="lang"><span class="on">{e(text['lang_code'])}</span><a href="{BASE}/{alternate_route}" hreflang="{alternate_lang}" lang="{alternate_lang}">{e(text['lang_other'][2])}</a></div><a class="q gh" href="{REPO}">GitHub</a></div>
+  </div>
+</header>
+<main>
+  <section class="hero"><div class="wrap hero-in">
+    <p class="ver">{e(text['guide_badge'])}</p>
+    <h1>{e(guide['heading'])}</h1>
+    <p class="lead">{e(guide['intro'])}</p>
+    <div class="cta"><a class="btn" href="{release_url}">{e(text['guide_releases'])}</a><a class="btn quiet" href="{home}">{e(text['guide_home'])}</a></div>
+  </div></section>
+  <section class="block wrap guide-content">
+    <h2>{e(text['requirements_h'])}</h2>
+    {requirements}
+    <h2>{e(text['steps_h'])}</h2>
+    {steps}
+    <p class="fine">{e(guide['note'])}</p>
+    <p><a class="guide-back" href="{home}#download">{e(text['guide_home'])}</a></p>
+  </section>
+</main>
+<footer><div class="wrap pie"><div class="pie-marca"><img class="pixel-img" src="{relative_root}img/icon.png" width="34" height="34" alt=""><div><p class="nombre">Lienzo</p><p class="tag">{e(guide['heading'])}</p></div></div><nav class="pie-links">{pie_links(lang)}</nav></div></footer>
+</body>
+</html>
+'''
 
 
 def pagina(lang):
@@ -290,12 +371,22 @@ def main():
 
     (DIST / 'index.html').write_text(pagina('en'), encoding='utf-8')
     (DIST / 'es' / 'index.html').write_text(pagina('es'), encoding='utf-8')
+    guide_urls = []
+    for lang, systems in GUIDE_ROUTES.items():
+        for system, route in systems.items():
+            guide_dir = DIST.joinpath(*route.strip('/').split('/'))
+            guide_dir.mkdir(parents=True, exist_ok=True)
+            (guide_dir / 'index.html').write_text(guide_page(lang, system), encoding='utf-8')
+            guide_urls.append(f'{BASE}/{route}')
+
     (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
+    sitemap_urls = [f'{BASE}/', f'{BASE}/es/', *guide_urls]
+    sitemap_entries = '\n'.join(
+        f'  <url><loc>{url}</loc></url>' for url in sitemap_urls)
     (DIST / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f'  <url><loc>{BASE}/</loc><priority>1.0</priority></url>\n'
-        f'  <url><loc>{BASE}/es/</loc><priority>0.8</priority></url>\n'
+        f'{sitemap_entries}\n'
         '</urlset>\n')
 
     n = sum(1 for f in DIST.rglob('*') if f.is_file())

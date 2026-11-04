@@ -93,6 +93,12 @@ TEXTOS = {
   'dl_fine': 'Checksums in {sums}. Not signed yet, so Windows SmartScreen and macOS Gatekeeper may warn on first launch.',
 
   'faq_h': 'Common questions',
+  'guide_link': 'Installation guide →',
+  'requirements_h': 'System requirements',
+  'steps_h': 'Download and install',
+  'guide_releases': 'Open latest release',
+  'guide_home': 'Back to Lienzo',
+  'guide_badge': 'Free · MIT · Rust',
 
   'foot': 'MIT · poncho-ajmv', 'foot_src': 'GitHub', 'foot_rel': 'Releases',
 },
@@ -129,6 +135,12 @@ TEXTOS = {
   'dl_fine': 'Sumas de verificación en {sums}. Todavía sin firma comercial, así que Windows SmartScreen y macOS Gatekeeper pueden avisar la primera vez.',
 
   'faq_h': 'Preguntas frecuentes',
+  'guide_link': 'Guía de instalación →',
+  'requirements_h': 'Requisitos del sistema',
+  'steps_h': 'Descarga e instalación',
+  'guide_releases': 'Abrir la última versión',
+  'guide_home': 'Volver a Lienzo',
+  'guide_badge': 'Gratis · MIT · Rust',
 
   'foot': 'MIT · poncho-ajmv', 'foot_src': 'GitHub', 'foot_rel': 'Releases',
 },
@@ -184,4 +196,78 @@ FAQS = {
   ('¿Cómo instalo Lienzo en macOS?',
    'Usá el DMG en macOS 11 o superior con Apple Silicon y arrastrá Lienzo a Aplicaciones. La app no tiene firma comercial y Gatekeeper podría mostrar un aviso al abrirla por primera vez.'),
  ],
+}
+
+GUIDE_ROUTES = {
+ 'en': {
+  'windows': 'install/windows/',
+  'macos': 'install/macos/',
+  'linux': 'install/linux/',
+ },
+ 'es': {
+  'windows': 'es/instalar/windows/',
+  'macos': 'es/instalar/macos/',
+  'linux': 'es/instalar/linux/',
+ },
+}
+
+GUIDE_COPY = {
+ 'en': {
+  'windows': {
+   'title': 'Download Lienzo for Windows | Free Paint Alternative',
+   'description': 'Install Lienzo on Windows 10 or 11. Choose the standard installer or portable ZIP for this free, Paint-inspired image editor.',
+   'heading': 'Install Lienzo on Windows',
+   'intro': 'Get the Windows desktop build for Windows 10 or 11 on 64-bit PCs.',
+   'requirements': ['Windows 10 or 11, x86_64.', 'Choose Setup.exe for a system installation or ZIP for the portable version.'],
+   'steps': ['Open the latest Lienzo release on GitHub.', 'Download the Windows Setup.exe installer or the portable Windows ZIP.', 'Run Setup.exe and follow the installer, or extract the ZIP and launch Lienzo.exe.'],
+   'note': 'The Windows packages are unsigned. SmartScreen may show a warning the first time you open the app. SHA-256 checksums are available with each release.',
+  },
+  'macos': {
+   'title': 'Download Lienzo for macOS | Free Paint Alternative',
+   'description': 'Install Lienzo on macOS 11 or newer with Apple Silicon. Download the DMG or portable ZIP for this free, Paint-inspired image editor.',
+   'heading': 'Install Lienzo on macOS',
+   'intro': 'Get the native desktop build for Apple Silicon Macs running macOS 11 or newer.',
+   'requirements': ['macOS 11 or newer.', 'Apple Silicon (ARM64). The current release does not include an Intel Mac build.'],
+   'steps': ['Open the latest Lienzo release on GitHub.', 'Download the macOS DMG or ZIP.', 'For the DMG, open it and drag Lienzo.app into Applications. The ZIP contains the app bundle.'],
+   'note': 'The macOS app is not commercially signed. Gatekeeper may show a warning the first time you open it. SHA-256 checksums are available with each release.',
+  },
+  'linux': {
+   'title': 'Download Lienzo for Linux | Free Paint Alternative',
+   'description': 'Get Lienzo for Linux x86_64 as a DEB or AppImage. Check the glibc requirement and current Linux validation status before installing.',
+   'heading': 'Install Lienzo on Linux',
+   'intro': 'Linux builds are available for x86_64 desktop systems using glibc 2.35 or newer.',
+   'requirements': ['Linux x86_64 with glibc 2.35 or newer.', 'The packages target X11 or Wayland desktops.'],
+   'steps': ['Open the latest Lienzo release on GitHub.', 'Choose the DEB package for Debian or Ubuntu, or download the portable AppImage.', 'Install the DEB with your distribution’s package installer. For the AppImage, mark the file as executable in its properties, then launch it.'],
+   'note': 'The Linux packages compile, but testing on a real desktop distribution is still pending. SHA-256 checksums are available with each release.',
+  },
+ },
+ 'es': {
+  'windows': {
+   'title': 'Descargar Lienzo para Windows | Alternativa libre a Paint',
+   'description': 'Instalá Lienzo en Windows 10 u 11. Elegí el instalador o el ZIP portable para este editor gratuito inspirado en Paint.',
+   'heading': 'Instalar Lienzo en Windows',
+   'intro': 'Descargá la versión de escritorio para Windows 10 u 11 en equipos de 64 bits.',
+   'requirements': ['Windows 10 u 11, x86_64.', 'Elegí Setup.exe para instalarlo o ZIP para usar la versión portable.'],
+   'steps': ['Abrí la última versión de Lienzo en GitHub Releases.', 'Descargá el instalador Setup.exe o el ZIP portable para Windows.', 'Ejecutá Setup.exe y seguí el instalador, o extraé el ZIP y abrí Lienzo.exe.'],
+   'note': 'Los paquetes de Windows no tienen firma comercial. SmartScreen podría mostrar un aviso la primera vez. Cada versión incluye sumas SHA-256.',
+  },
+  'macos': {
+   'title': 'Descargar Lienzo para macOS | Alternativa libre a Paint',
+   'description': 'Instalá Lienzo en macOS 11 o superior con Apple Silicon. Descargá el DMG o ZIP de este editor gratuito inspirado en Paint.',
+   'heading': 'Instalar Lienzo en macOS',
+   'intro': 'Descargá la versión nativa para equipos Mac con Apple Silicon y macOS 11 o superior.',
+   'requirements': ['macOS 11 o superior.', 'Apple Silicon (ARM64). La versión actual no incluye un paquete para Mac Intel.'],
+   'steps': ['Abrí la última versión de Lienzo en GitHub Releases.', 'Descargá el DMG o ZIP para macOS.', 'Si elegiste el DMG, abrilo y arrastrá Lienzo.app a Aplicaciones. El ZIP contiene la app.'],
+   'note': 'La app de macOS no tiene firma comercial. Gatekeeper podría mostrar un aviso la primera vez. Cada versión incluye sumas SHA-256.',
+  },
+  'linux': {
+   'title': 'Descargar Lienzo para Linux | Alternativa libre a Paint',
+   'description': 'Descargá Lienzo para Linux x86_64 como DEB o AppImage. Revisá el requisito de glibc y el estado de validación antes de instalar.',
+   'heading': 'Instalar Lienzo en Linux',
+   'intro': 'Hay versiones para escritorios Linux x86_64 con glibc 2.35 o superior.',
+   'requirements': ['Linux x86_64 con glibc 2.35 o superior.', 'Los paquetes están preparados para escritorios X11 o Wayland.'],
+   'steps': ['Abrí la última versión de Lienzo en GitHub Releases.', 'Elegí el paquete DEB para Debian o Ubuntu, o descargá el AppImage portable.', 'Instalá el DEB con el gestor de paquetes de tu distribución. Para el AppImage, marcá el archivo como ejecutable desde sus propiedades y abrilo.'],
+   'note': 'Los paquetes de Linux compilan, pero todavía falta probarlos en una distribución de escritorio real. Cada versión incluye sumas SHA-256.',
+  },
+ },
 }

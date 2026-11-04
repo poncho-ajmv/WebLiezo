@@ -29,7 +29,7 @@ npx surge dist lienzo.surge.sh  # publicar manualmente en el dominio oficial
 
 | Comando | Para qué |
 |---|---|
-| `python3 build.py` | Genera `dist/`: las dos páginas y los estáticos. |
+| `python3 build.py` | Genera `dist/`: inicio EN/ES, seis guías de instalación, sitemap y estáticos. |
 | `./probar.sh` | Construye y sirve en local. |
 | `npx surge dist lienzo.surge.sh` | Publica manualmente en el dominio oficial. |
 
@@ -74,7 +74,7 @@ C4Container
   Person(visita, "Visitante", "")
   System_Boundary(sitio, "WebLienzo") {
     Container(gen, "Generador", "Python stdlib", "build.py convierte el contenido en HTML")
-    Container(estatico, "Sitio estatico", "HTML y CSS", "dist/: index.html y es/index.html")
+    Container(estatico, "Sitio estatico", "HTML y CSS", "Inicio EN/ES y seis guias de instalacion")
     Container(runtime, "Runtime del navegador", "JavaScript", "Lapiz, temas y descargas en vivo")
   }
   System_Ext(gh, "GitHub API", "")
@@ -91,8 +91,8 @@ C4Component
   title Nivel 3 - Componentes · Generador
   Container(estatico, "Sitio estatico", "HTML/CSS/JS", "dist/")
   Container_Boundary(gen, "Generador") {
-    Component(build, "build.py", "build.py", "Plantilla HTML, SEO y orquestacion")
-    Component(cont, "Contenido", "contenido.py", "Textos EN/ES, temas, sistemas y enlaces")
+    Component(build, "build.py", "build.py", "Plantillas HTML, SEO y generacion de paginas")
+    Component(cont, "Contenido", "contenido.py", "Textos EN/ES, temas, plataformas y guias")
     Component(fig, "Figuras", "figuras.py", "SVG de las secciones")
     Component(ico, "Iconos", "icons.py", "SVG de sol y luna")
     Component(mar, "Marcas", "marcas.py", "SVG de logos de SO y GitHub")
@@ -120,8 +120,8 @@ C4Component
 
 ```
 WebLienzo/
-├── build.py          Plantilla HTML, SEO y orquestacion
-├── contenido.py      Todos los textos (EN/ES), temas y enlaces
+├── build.py          Plantillas HTML, SEO y generacion de paginas
+├── contenido.py      Textos EN/ES, temas, enlaces y guias de instalacion
 ├── figuras.py        SVG de las secciones
 ├── icons.py          SVG de iconos (sol/luna)
 ├── marcas.py         SVG de logos de SO y GitHub
@@ -144,7 +144,7 @@ Cambiá `BASE` en `contenido.py` si el dominio no va a ser `lienzo.surge.sh`: de
 
 ## Idiomas
 
-El sitio se genera en inglés (`/`) y español (`/es/`). La raíz detecta el idioma del navegador y redirige a `/es/` cuando está en español. Para agregar un idioma: copiá el bloque `'es'` de `TEXTOS` en `contenido.py`, traducilo, y sumá la salida en `main()` de `build.py`.
+El sitio se genera en inglés (`/`) y español (`/es/`), con guías de instalación para cada sistema en ambos idiomas. La raíz detecta el idioma del navegador y redirige a `/es/` cuando está en español. Para agregar un idioma, traducí `TEXTOS`, `FAQS` y `GUIDE_COPY` en `contenido.py`, definí sus rutas en `GUIDE_ROUTES` y sumá la página de inicio en `main()` de `build.py`.
 
 ---
 
@@ -174,7 +174,8 @@ New repository secret** con el nombre `SURGE_TOKEN`.
 
 **Funciona y está verificado**
 
-- Generación de las dos páginas (EN/ES) sin dependencias.
+- Generación del inicio bilingüe y seis guías de instalación localizadas.
+- Títulos, descripciones, enlaces de idioma, vista social y sitemap por ruta.
 - Descargas y historial de versiones en vivo desde el último release de GitHub.
 - Lápiz sobre toda la página, temas claro/oscuro y veinte capturas.
 - Detección automática del idioma del navegador.
