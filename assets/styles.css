@@ -256,6 +256,11 @@ html[data-mode="dark"] .console .mini{border-color:rgba(0,0,0,.3)}
 .hechos p{font-size:14px;color:var(--dim);margin:0}
 @media (max-width:820px){ .hechos{grid-template-columns:1fr} }
 
+.faq-list{max-width:820px;border-top:1px solid var(--line-soft)}
+.faq-item{border-bottom:1px solid var(--line-soft)}
+.faq-item summary{padding:17px 0;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.faq-item p{max-width:70ch;margin:0 0 18px;color:var(--dim);font-size:14px;line-height:1.65}
+
 .pie{display:flex;align-items:center;gap:40px;flex-wrap:wrap;padding:34px 24px 26px}
 .pie-marca{display:flex;align-items:center;gap:13px}
 .pie-marca .pixel-img{width:34px;height:34px}

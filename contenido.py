@@ -62,15 +62,16 @@ SISTEMAS = {
 TEXTOS = {
 'en': {
   'lang_other': ('es/', 'es', 'Español'),
-  'title': 'Lienzo — a free Paint for Windows, Linux and macOS',
-  'desc': 'Lienzo is a small raster editor written in Rust, with twenty themes so it looks like the '
-          'system you are on. Free and MIT-licensed, for Windows, Linux and macOS.',
-  'nav': [('#download', 'Download')],
+  'title': 'Lienzo — Free Paint Alternative for Windows, macOS and Linux',
+  'desc': 'A free Paint-inspired image editor with 20 themes and familiar tools. Download for '
+          'Windows, macOS, or Linux. Open source under the MIT license.',
+  'og_alt': 'Lienzo desktop image editor with its Windows 10-inspired theme',
+  'nav': [('#download', 'Download'), ('#faq', 'Questions')],
   'lang_code': 'EN', 'mode_label': 'Switch between light and dark',
 
   'ver': 'Free · MIT · Rust',
-  'h1': 'A free Paint for Windows, Linux and macOS.',
-  'lead': 'A small raster editor with twenty themes, so it looks like the system you are on.',
+  'h1': 'A simple Paint-inspired editor for Windows, macOS, and Linux.',
+  'lead': 'Familiar drawing tools, a native desktop app, and 20 themes—from Windows XP to macOS.',
   'cta': 'Download', 'cta_src': 'View on GitHub',
 
   'pencil': 'Pencil', 'on': 'On', 'off': 'Off', 'clear': 'Clear',
@@ -86,24 +87,27 @@ TEXTOS = {
   'built': 'Written in Rust with egui. One native binary — no runtime, nothing to configure.',
 
   'dl_h': 'Get Lienzo',
-  'dl_intro': 'Free and MIT-licensed. Every file comes straight from the latest GitHub release.',
+  'dl_intro': 'Looking for a simple Paint alternative? Download native builds for Windows 10/11, macOS 11+ (Apple Silicon), and Linux x86_64 (glibc 2.35+). Windows and macOS have been tested; Linux packages still need validation on a real desktop distribution. Free, open source, and MIT-licensed.',
   'yours': 'Your system',
   'instalable': 'Installable', 'portable': 'Portable',
   'dl_fine': 'Checksums in {sums}. Not signed yet, so Windows SmartScreen and macOS Gatekeeper may warn on first launch.',
+
+  'faq_h': 'Common questions',
 
   'foot': 'MIT · poncho-ajmv', 'foot_src': 'GitHub', 'foot_rel': 'Releases',
 },
 'es': {
   'lang_other': ('../', 'en', 'English'),
-  'title': 'Lienzo — un Paint libre para Windows, Linux y macOS',
-  'desc': 'Lienzo es un editor de imágenes pequeño escrito en Rust, con veinte temas para que se vea '
-          'como el sistema en el que estás. Libre y con licencia MIT, para Windows, Linux y macOS.',
-  'nav': [('#download', 'Descargas')],
+  'title': 'Lienzo — alternativa libre a Paint para Windows, macOS y Linux',
+  'desc': 'Editor de escritorio gratuito inspirado en Paint, con 20 temas y herramientas conocidas. '
+          'Descargalo para Windows, macOS o Linux. Código abierto y licencia MIT.',
+  'og_alt': 'Lienzo, editor de imágenes de escritorio con el tema inspirado en Windows 10',
+  'nav': [('#download', 'Descargas'), ('#faq', 'Preguntas')],
   'lang_code': 'ES', 'mode_label': 'Cambiar entre claro y oscuro',
 
   'ver': 'Libre · MIT · Rust',
-  'h1': 'Un Paint libre para Windows, Linux y macOS.',
-  'lead': 'Un editor de imágenes pequeño con veinte temas, para que se vea como el sistema en el que estás.',
+  'h1': 'Un editor sencillo inspirado en Paint para Windows, macOS y Linux.',
+  'lead': 'Herramientas familiares, una aplicación nativa de escritorio y 20 temas, desde Windows XP hasta macOS.',
   'cta': 'Descargar', 'cta_src': 'Ver en GitHub',
 
   'pencil': 'Lápiz', 'on': 'On', 'off': 'Off', 'clear': 'Borrar',
@@ -119,10 +123,12 @@ TEXTOS = {
   'built': 'Escrito en Rust con egui. Un ejecutable nativo — sin runtime, nada que configurar.',
 
   'dl_h': 'Descargar Lienzo',
-  'dl_intro': 'Libre y con licencia MIT. Cada archivo sale del último release de GitHub.',
+  'dl_intro': '¿Buscás una alternativa sencilla a Paint? Descargá versiones nativas para Windows 10/11, macOS 11+ (Apple Silicon) y Linux x86_64 (glibc 2.35+). Probado en Windows y macOS; los paquetes de Linux aún requieren validación en una distribución real. Gratis, de código abierto y con licencia MIT.',
   'yours': 'Tu sistema',
   'instalable': 'Instalable', 'portable': 'Portable',
   'dl_fine': 'Sumas de verificación en {sums}. Todavía sin firma comercial, así que Windows SmartScreen y macOS Gatekeeper pueden avisar la primera vez.',
+
+  'faq_h': 'Preguntas frecuentes',
 
   'foot': 'MIT · poncho-ajmv', 'foot_src': 'GitHub', 'foot_rel': 'Releases',
 },
@@ -158,5 +164,24 @@ FOOT_LINKS = {
   (REPO + '/issues', 'Reportar un problema'),
   (REPO + '/blob/main/.github/SECURITY.md', 'Seguridad'),
   (REPO + '/blob/main/LICENSE', 'Licencia'),
+ ],
+}
+
+FAQS = {
+ 'en': [
+  ('Is Lienzo a free Paint alternative?',
+   'Yes. Lienzo is free and MIT-licensed. It is a native desktop image editor with familiar drawing tools and 20 themes; no subscription or account is needed.'),
+  ('Does Lienzo run on Linux?',
+   'Linux builds are available for x86_64 systems using glibc 2.35 or later, as a DEB or AppImage. The packages compile, but validation on a real Linux desktop distribution is still pending.'),
+  ('How do I install Lienzo on macOS?',
+   'Use the DMG on macOS 11 or later with Apple Silicon, then drag Lienzo into Applications. The app is not commercially signed, so Gatekeeper may show a warning on first launch.'),
+ ],
+ 'es': [
+  ('¿Lienzo es una alternativa gratuita a Paint?',
+   'Sí. Lienzo es gratis y tiene licencia MIT. Es un editor nativo de escritorio con herramientas conocidas y 20 temas; no requiere cuenta ni suscripción.'),
+  ('¿Lienzo funciona en Linux?',
+   'Hay paquetes DEB y AppImage para Linux x86_64 con glibc 2.35 o superior. Los paquetes compilan, pero todavía falta validarlos en una distribución de escritorio real.'),
+  ('¿Cómo instalo Lienzo en macOS?',
+   'Usá el DMG en macOS 11 o superior con Apple Silicon y arrastrá Lienzo a Aplicaciones. La app no tiene firma comercial y Gatekeeper podría mostrar un aviso al abrirla por primera vez.'),
  ],
 }

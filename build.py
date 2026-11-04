@@ -11,7 +11,7 @@ import figuras
 import icons
 import marcas
 from contenido import (TEXTOS, TEMAS, COLORES_LAPIZ, INSTRUMENTOS, SISTEMAS, HECHOS, FOOT_LINKS,
-                       REPO, RELEASES, BASE)
+                       FAQS, REPO, RELEASES, BASE)
 
 RAIZ = pathlib.Path(__file__).parent
 DIST = RAIZ / 'dist'
@@ -79,6 +79,13 @@ def pie_links(lang):
     return '\n      '.join(f'<a href="{h}">{e(n)}</a>' for h, n in FOOT_LINKS[lang])
 
 
+def faqs(lang):
+    preguntas = '\n      '.join(
+        f'<details class="faq-item"><summary>{e(question)}</summary><p>{e(answer)}</p></details>'
+        for question, answer in FAQS[lang])
+    return f'<div class="faq-list">\n      {preguntas}\n    </div>'
+
+
 def pagina(lang):
     t = TEXTOS[lang]
     pre = '' if lang == 'en' else '../'
@@ -117,12 +124,18 @@ def pagina(lang):
 <link rel="icon" href="{pre}img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="{pre}img/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lienzo">
+<meta property="og:title" content="{e(t['title'])}">
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/img/win10-l.webp">
+<meta property="og:image" content="{BASE}/img/lienzo-social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="{e(t['og_alt'])}">
 <meta property="og:locale" content="{'en_US' if lang == 'en' else 'es_ES'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(t['title'])}">
+<meta name="twitter:description" content="{e(t['desc'])}">
+<meta name="twitter:image" content="{BASE}/img/lienzo-social.png">
 <meta name="theme-color" content="#7fd0f5">
 <script type="application/ld+json">{ld}</script>
 <link rel="stylesheet" href="{pre}styles.css">
@@ -223,6 +236,11 @@ def pagina(lang):
       {sistemas(lang, t)}
     </div>
     <p class="fine">{fine}</p>
+  </section>
+
+  <section class="block wrap" id="faq">
+    <h2>{e(t['faq_h'])}</h2>
+    {faqs(lang)}
   </section>
 
   <section class="block wrap" id="status">
